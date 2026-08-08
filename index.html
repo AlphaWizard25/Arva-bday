@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for arva &mdash; corrected receipt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EAE6D6;
+    --paper-line: rgba(34,31,25,0.05);
+    --ink:#221F19;
+    --ink-faint:#7d7562;
+    --stamp:#B23A2E;
+    --stamp-dark:#7c231a;
+    --gold:#C79A3B;
+    --stage:#151220;
+    --stage-glow:#3a2a3c;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 50% -8%, rgba(199,154,59,0.22), transparent 55%),
+      radial-gradient(circle at 85% 15%, rgba(178,58,46,0.10), transparent 45%),
+      var(--stage);
+    font-family:'Space Mono', 'Courier New', monospace;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding: 56px 16px 90px;
+  }
+
+  .scene{
+    width:100%;
+    max-width:440px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:26px;
+  }
+
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:1.55rem;
+    color:var(--gold);
+    transform: rotate(-2deg);
+    text-align:center;
+    letter-spacing:.02em;
+  }
+
+  /* ---------- receipt shell ---------- */
+  .receipt{ width:100%; }
+  .receipt--void{ transform: rotate(-2.2deg); filter: saturate(.96); }
+
+  .torn{ width:100%; height:13px; background:var(--paper); position:relative; }
+  .torn--top{
+    clip-path: polygon(0% 0%,100% 0%,100% 100%,87.5% 40%,75% 100%,62.5% 40%,50% 100%,37.5% 40%,25% 100%,12.5% 40%,0% 100%);
+    margin-bottom:-1px;
+  }
+  .torn--bottom{
+    clip-path: polygon(0% 100%,100% 100%,100% 0%,87.5% 55%,75% 0%,62.5% 55%,50% 0%,37.5% 55%,25% 0%,12.5% 55%,0% 0%);
+    margin-top:-1px;
+  }
+
+  .paper{
+    background:var(--paper);
+    background-image: repeating-linear-gradient(var(--paper) 0 27px, var(--paper-line) 27px 28px);
+    padding: 26px 22px 24px;
+    box-shadow: 0 22px 44px rgba(0,0,0,.5), 0 2px 0 rgba(0,0,0,.05) inset;
+    position:relative;
+  }
+
+  .r-store{
+    text-align:center;
+    font-weight:700;
+    letter-spacing:.14em;
+    font-size:.78rem;
+  }
+  .r-store-jp{
+    text-align:center;
+    font-size:.95rem;
+    letter-spacing:.2em;
+    color:var(--ink-faint);
+    margin-bottom:2px;
+  }
+  .r-sub{
+    text-align:center;
+    font-size:.68rem;
+    color:var(--ink-faint);
+    margin-top:4px;
+    letter-spacing:.03em;
+  }
+
+  .r-divider{
+    border:none;
+    border-top:1.5px dashed rgba(34,31,25,.35);
+    margin:14px 0;
+  }
+
+  .r-item + .r-item{ margin-top:12px; }
+
+  .r-row{
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    font-size:.76rem;
+    line-height:1.5;
+  }
+  .r-row .label{ flex:1; font-weight:700; }
+  .r-row .value{ text-align:right; white-space:nowrap; color:var(--ink-faint); font-weight:400; }
+
+  .r-desc{
+    font-size:.68rem;
+    color:var(--ink-faint);
+    line-height:1.4;
+    margin:3px 0 0 14px;
+    font-style:italic;
+  }
+  .r-desc::before{ content:"\203A "; font-style:normal; }
+
+  .r-meta{ font-size:.68rem; color:var(--ink-faint); text-align:center; line-height:1.6; }
+
+  .r-flag{
+    text-align:center;
+    font-size:.72rem;
+    letter-spacing:.05em;
+    line-height:1.7;
+    margin-top:4px;
+  }
+
+  .stamp{
+    position:absolute;
+    top:44%;
+    left:50%;
+    transform: translate(-50%,-50%) rotate(-14deg);
+    border:3px solid var(--stamp);
+    color:var(--stamp);
+    font-weight:700;
+    font-size:1.9rem;
+    letter-spacing:.12em;
+    padding:6px 18px;
+    border-radius:3px;
+    mix-blend-mode:multiply;
+    opacity:.88;
+    pointer-events:none;
+    white-space:nowrap;
+  }
+
+  /* ---------- reprint control ---------- */
+  .reprint-row{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+  .reprint-caption{
+    font-family:'Caveat', cursive;
+    font-size:1.2rem;
+    color:rgba(234,230,214,.75);
+    text-align:center;
+  }
+  .reprint-btn{
+    background:var(--stamp);
+    color:#fbf6ee;
+    border:none;
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:.85rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:15px 28px;
+    border-radius:3px;
+    cursor:pointer;
+    box-shadow: 0 6px 0 var(--stamp-dark), 0 14px 26px rgba(0,0,0,.45);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .3s ease;
+  }
+  .reprint-btn:hover{ filter:brightness(1.06); }
+  .reprint-btn:active{ transform: translateY(4px); box-shadow: 0 2px 0 var(--stamp-dark), 0 6px 14px rgba(0,0,0,.4); }
+  .reprint-btn:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; }
+  .reprint-btn[disabled]{ opacity:.55; cursor:default; }
+
+  /* ---------- corrected receipt reveal ---------- */
+  .receipt--corrected{
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition: max-height 1.1s cubic-bezier(.2,.7,.3,1), opacity .5s ease;
+  }
+  .receipt--corrected.is-visible{
+    max-height:3600px;
+    opacity:1;
+  }
+
+  @keyframes printIn{
+    from{ opacity:0; transform: translateY(8px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+  .printline{ opacity:1; }
+  .receipt--corrected.is-visible .printline{
+    animation: printIn .45s ease both;
+    animation-delay: calc(var(--d) * 90ms);
+  }
+
+  .highlight .label, .highlight .value{ color:var(--stamp); }
+  .highlight .r-desc{ color:var(--stamp-dark); opacity:.85; }
+
+  .r-total .label, .r-total .value{ font-weight:700; color:var(--ink); font-size:.85rem; }
+
+  /* ---------- barcode ---------- */
+  .barcode-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    margin: 20px 0 4px;
+  }
+  .barcode-svg{ width:190px; height:auto; display:block; }
+  .barcode-code{ font-size:.62rem; letter-spacing:.16em; color:var(--ink-faint); }
+
+  .note{
+    font-family:'Caveat', cursive;
+    font-size:1.28rem;
+    text-align:center;
+    margin: 16px 0 2px;
+    color:var(--ink);
+    line-height:1.35;
+  }
+  .sign{
+    text-align:center;
+    font-size:.68rem;
+    color:var(--ink-faint);
+    letter-spacing:.1em;
+    margin-top:10px;
+  }
+
+  @media (max-width:380px){
+    .stamp{ font-size:1.5rem; padding:5px 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .printline{ animation:none !important; opacity:1 !important; transform:none !important; }
+    .receipt--corrected{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="scene">
+
+  <p class="eyebrow">a corrected transaction</p>
+
+  <!-- RECEIPT 1: the original, voided answer -->
+  <div class="receipt receipt--void">
+    <div class="torn torn--top"></div>
+    <div class="paper">
+      <div class="r-store-jp">&#12495;&#12467;&#12493;&#21830;&#24215;</div>
+      <div class="r-store">HAKONE GENERAL STORE</div>
+      <div class="r-sub">somewhere on the street, hakone</div>
+      <hr class="r-divider">
+      <div class="r-meta">RECEIPT #001 &mdash; &ldquo;5 QUALITIES OF ARVA&rdquo;<br>SERVED BY: H.</div>
+      <hr class="r-divider">
+      <div class="r-row"><span class="label">ITEM</span><span class="value">QTY</span></div>
+      <div class="r-row"><span class="label">(nothing)</span><span class="value">0</span></div>
+      <hr class="r-divider">
+      <div class="r-flag">
+        SYSTEM ERROR &mdash; 0 RESULTS FOUND<br>
+        REASON: CUSTOMER PANICKED<br>
+        AND SAID SOMETHING STUPID
+      </div>
+      <hr class="r-divider">
+      <div class="r-flag">TRANSACTION FAILED<br>CUSTOMER: ARVA &mdash; VISIBLY ROBBED</div>
+    </div>
+    <div class="torn torn--bottom"></div>
+    <div class="stamp">VOID</div>
+  </div>
+
+  <div class="reprint-row">
+    <p class="reprint-caption">reprinting now &mdash; for real this time.</p>
+    <button id="reprintBtn" class="reprint-btn" type="button">&#9656; reprint receipt</button>
+  </div>
+
+  <!-- RECEIPT 2: the corrected one -->
+  <div class="receipt receipt--corrected" id="receipt2">
+    <div class="torn torn--top"></div>
+    <div class="paper">
+
+      <div class="printline" style="--d:0">
+        <div class="r-store-jp">&#12495;&#12467;&#12493;&#21830;&#24215;</div>
+        <div class="r-store">HAKONE GENERAL STORE</div>
+        <div class="r-sub">RECEIPT #002 &mdash; CORRECTED</div>
+        <div class="r-sub">reprinted from mumbai &middot; 08.08.2026</div>
+      </div>
+
+      <hr class="r-divider printline" style="--d:1">
+
+      <div class="printline" style="--d:2">
+        <div class="r-row"><span class="label">ITEM</span><span class="value">PRICE</span></div>
+      </div>
+
+      <div class="printline r-item" style="--d:3">
+        <div class="r-row"><span class="label">extremely smart</span><span class="value">PRICELESS</span></div>
+        <div class="r-desc">the kind that notices what everyone else in the room missed</div>
+      </div>
+
+      <div class="printline r-item" style="--d:4">
+        <div class="r-row"><span class="label">effortlessly funny</span><span class="value">N/A</span></div>
+        <div class="r-desc">never trying, always landing &mdash; the worst combination</div>
+      </div>
+
+      <div class="printline r-item" style="--d:5">
+        <div class="r-row"><span class="label">brutally honest</span><span class="value">SAVES TIME</span></div>
+        <div class="r-desc">tells you straight if she likes it or not, no performance</div>
+      </div>
+
+      <div class="printline r-item" style="--d:6">
+        <div class="r-row"><span class="label">cares hard, shows it harder</span><span class="value">PRICELESS</span></div>
+        <div class="r-desc">once she's decided you matter, she actually shows up</div>
+      </div>
+
+      <div class="printline r-item highlight" style="--d:7">
+        <div class="r-row"><span class="label">GREAT AT DARTS</span><span class="value">UNDEFEATED</span></div>
+        <div class="r-desc">this needed its own line item, i don't make the rules</div>
+      </div>
+
+      <div class="printline r-item" style="--d:8">
+        <div class="r-row"><span class="label">genuinely great maggi</span><span class="value">5/5</span></div>
+        <div class="r-desc">not a joke entry, it's actually better than it should be</div>
+      </div>
+
+      <div class="printline r-item" style="--d:9">
+        <div class="r-row"><span class="label">adventurous</span><span class="value">WORTH IT</span></div>
+        <div class="r-desc">always the one saying yes first, everyone else catches up</div>
+      </div>
+
+      <div class="printline r-item" style="--d:10">
+        <div class="r-row"><span class="label">unbelievably pretty</span><span class="value">OBVIOUSLY</span></div>
+        <div class="r-desc">not the point of this list, but it would be dishonest to skip</div>
+      </div>
+
+      <hr class="r-divider printline" style="--d:11">
+
+      <div class="printline" style="--d:12">
+        <div class="r-row"><span class="label">SUBTOTAL</span><span class="value">EVERYTHING</span></div>
+        <div class="r-row"><span class="label">TAX (emotional)</span><span class="value">MY BAD</span></div>
+      </div>
+
+      <hr class="r-divider printline" style="--d:13">
+
+      <div class="printline r-row r-total" style="--d:14"><span class="label">TOTAL</span><span class="value">SORRY, ARVA</span></div>
+
+      <hr class="r-divider printline" style="--d:15">
+
+      <div class="r-flag printline" style="--d:16">
+        ** PAID IN FULL **<br>
+        you asked for 5. i said none.
+      </div>
+
+      <div class="barcode-wrap printline" style="--d:17">
+        <svg viewBox="0 0 210 54" xmlns="http://www.w3.org/2000/svg" class="barcode-svg" aria-hidden="true">
+    <rect x="4" y="4" width="5" height="38" fill="var(--ink)"/>
+    <rect x="12" y="4" width="5" height="38" fill="var(--ink)"/>
+    <rect x="21" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="26" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="31" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="37" y="4" width="3" height="38" fill="var(--ink)"/>
+    <rect x="43" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="49" y="4" width="4" height="38" fill="var(--ink)"/>
+    <rect x="56" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="61" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="66" y="4" width="3" height="38" fill="var(--ink)"/>
+    <rect x="73" y="4" width="3" height="38" fill="var(--ink)"/>
+    <rect x="79" y="4" width="3" height="38" fill="var(--ink)"/>
+    <rect x="84" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="88" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="92" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="97" y="4" width="3" height="38" fill="var(--ink)"/>
+    <rect x="102" y="4" width="5" height="38" fill="var(--ink)"/>
+    <rect x="109" y="4" width="5" height="38" fill="var(--ink)"/>
+    <rect x="117" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="122" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="126" y="4" width="5" height="38" fill="var(--ink)"/>
+    <rect x="133" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="139" y="4" width="4" height="38" fill="var(--ink)"/>
+    <rect x="147" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="151" y="4" width="4" height="38" fill="var(--ink)"/>
+    <rect x="157" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="162" y="4" width="4" height="38" fill="var(--ink)"/>
+    <rect x="168" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="173" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="179" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="183" y="4" width="3" height="38" fill="var(--ink)"/>
+    <rect x="188" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="192" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="197" y="4" width="2" height="38" fill="var(--ink)"/>
+    <rect x="203" y="4" width="3" height="38" fill="var(--ink)"/>
+  </svg>
+        <div class="barcode-code">NO REFUNDS &middot; NO TAKE-BACKS</div>
+      </div>
+
+      <p class="note printline" style="--d:18">next time you ask, i'll have the list memorized.</p>
+      <div class="sign printline" style="--d:19">&mdash; H.</div>
+
+    </div>
+    <div class="torn torn--bottom"></div>
+  </div>
+
+</div>
+
+<script>
+  const btn = document.getElementById('reprintBtn');
+  const receipt2 = document.getElementById('receipt2');
+  btn.addEventListener('click', () => {
+    receipt2.classList.add('is-visible');
+    btn.disabled = true;
+    btn.textContent = 'reprinted \u2713';
+    receipt2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+</script>
+</body>
+</html>
